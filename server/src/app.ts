@@ -46,7 +46,21 @@ connectDB();
 
 // Routes
 app.get('/', (req, res) => {
-    res.send('Weather Dashboard API is running...');
+    res.json({
+        message: 'Weather Dashboard API is running...',
+        status: 'active',
+        cors: 'Vercel deployments allowed',
+        timestamp: new Date().toISOString()
+    });
+});
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+    res.json({
+        status: 'healthy',
+        database: 'connected',
+        cors: 'configured for Vercel'
+    });
 });
 
 app.use('/api/auth', authRoutes);

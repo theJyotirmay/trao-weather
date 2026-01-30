@@ -6,10 +6,15 @@ const generateToken = (res: Response, userId: string) => {
         expiresIn: '30d'
     });
 
+    // Cookie settings for cross-origin authentication
+    // In production (Vercel + Render), we need sameSite: 'none' and secure: true
+    // In development (localhost), we use sameSite: 'lax' and secure: false
+    const isProduction = process.env.NODE_ENV === 'production';
+
     res.cookie('jwt', token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
+        httpOnly: true, // Prevents JavaScript access (XSS protection)
+        secure: isProduction, // HTTPS only in production
+        sameSite: isProduction ? 'none' : 'lax', // 'none' allows cross-origin cookies
         maxAge: 30 * 24 * 60 * 60 * 1000 // 30 days
     });
 };
