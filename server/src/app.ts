@@ -13,13 +13,33 @@ dotenv.config();
 
 const app = express();
 
+// CORS Configuration
+const allowedOrigins = [
+    'http://localhost:3000',
+    'http://localhost:3001',
+    process.env.CLIENT_URL || '', // For production frontend
+];
+
+// Allow all Vercel preview and production deployments
+const corsOptions = {
+    origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+        // Allow requests with no origin (like mobile apps or curl requests)
+        if (!origin) return callback(null, true);
+
+        // Allow if origin is in allowedOrigins or is a Vercel deployment
+        if (allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true
+};
+
 // Middleware
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({
-    origin: ['http://localhost:3000', 'http://localhost:3001'], // Client URLs
-    credentials: true
-}));
+app.use(cors(corsOptions));
 
 // Connect to Database
 connectDB();
