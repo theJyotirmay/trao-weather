@@ -10,7 +10,7 @@ export const metadata = {
   title: "WeatherAI",
   description: "Intelligent weather analytics",
   icons: {
-    icon: "/tw-logo.png",
+    icon: "/vercel.svg",
   },
 };
 
